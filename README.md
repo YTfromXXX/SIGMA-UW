@@ -26,21 +26,3 @@ SIGMA-UW itself contains only its initial commit and this README.
 
 Run `git log` in ChartUI for the complete list with diffs:
 <https://github.com/YTfromXXX/ChartUI/commits/main>
-
-## Earnings / Compensation
-
-**No earnings or salary data exists for this work, and none is recorded here.**
-
-- The work was done by the repository owner (commits by `Y.T.` and `flexocean`)
-  and, in the current session, by Claude Code, an AI assistant. Claude receives
-  no salary, wages or payment, so there is nothing to report for it.
-- The repositories contain no invoices, contracts, pay records or revenue
-  figures, and none were provided. Inventing numbers would be inaccurate, so
-  the table below is left for the owner to fill in if they wish.
-
-| Contributor | Role | Compensation |
-|---|---|---|
-| _(owner to fill in)_ | | _(not recorded)_ |
-
-> Note: this repository is public. Avoid publishing personal salary or
-> payment details here unless you are comfortable with them being visible.
