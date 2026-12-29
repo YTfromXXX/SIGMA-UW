@@ -1,0 +1,14 @@
+{
+  "name": "SIGMA-UW (Python 3.12)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "bash scripts/bootstrap.sh",
+  "containerEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "python.defaultInterpreterPath": "/workspaces/sigma-uw/.venv/bin/python" }
+    }
+  }
+}
