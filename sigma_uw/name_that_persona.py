@@ -213,9 +213,9 @@ def build_from_file(path: Path, out: Path, *, min_per_seat: int = 20) -> dict:
         raise ValueError("not released, %d problem(s):\n- " % len(errors) + "\n- ".join(errors[:30]))
     m = make_release([{"id": r["id"], "seat": r["seat"], "text": r["text"]} for r in rows], out, synthetic_demo=False)
     m["licences"] = dict(Counter(r["licence"] for r in rows))
-    if any("ai-drafted" in r["licence"].lower() or "ai-drafted" in r["source"].lower() for r in rows):
+    if any(w in (r["licence"] + r["source"]).lower() for r in rows for w in ("ai-drafted", "ai-written")):
         m["ai_drafted"] = True
-        m["note"] = "AI-drafted passages: a score here measures the style cards used to write them, not any real writer."
+        m["note"] = "AI-written passages: a score here measures how well the AI separated its own voices, not any real writer."
     (out / "MANIFEST.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return m
 

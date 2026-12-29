@@ -119,7 +119,7 @@ class IntakeTests(unittest.TestCase):
             with (d / "p.csv").open("w", newline="", encoding="utf-8") as f:
                 w = _csv.DictWriter(f, fieldnames=list(n.REQUIRED_COLUMNS), lineterminator="\n"); w.writeheader(); w.writerows(rows)
             m = n.build_from_file(d / "p.csv", d / "o")
-            self.assertTrue(m["ai_drafted"]); self.assertIn("style cards", m["note"])
+            self.assertTrue(m["ai_drafted"]); self.assertIn("AI-written", m["note"])
 
 
 if __name__ == "__main__":

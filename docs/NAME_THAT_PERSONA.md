@@ -21,6 +21,10 @@ python -m pytest tests/test_name_that_persona.py
 3. 次のどれかがあると、**何も作らず**に、問題の一覧を出して止まります: 出典か許諾が空、30文字未満、席の名前がS1〜S10、N1〜N8でない、idの重複、**同じ文章が複数の席にある**、1席あたり20本未満。
 4. 通ると、`synthetic_demo: false` の配布物と、Merkleルートができます。
 
+## 同梱のデータ
+- `data/name_that_persona/passages_claude_written.csv`: **Claude が自分の言葉で書いた、18席×20本=360本**(元の文は `claude_written_passages.txt`)。席ごとの話題と語り口を書き分けてあります。基準の解き方で、バランス精度は約0.39(偶然は約0.056)です。**AI 自身の声の書き分けを測るもので、本物の人の文章ではありません**(配布物の `MANIFEST.json` にも `ai_drafted: true` と注意書きが入ります)。
+- `data/name_that_persona/passages_ai_drafted.csv`: 語尾などの「文体カード」から機械的に作った450本。簡単すぎて(基準が1.0)、仕組みの確認にだけ使えます。
+
 ## 注意(正直に)
 - リポジトリには、各席が書いた**ほんものの文章が、まだありません**(席の名前と所属だけ)。
 - `demo` が使うのは、その場で作った**合成データ**です。出る数字(基準の解き方で約0.64など)は、**仕組みの確認用で、どのモデルや人の成績でもありません**。`MANIFEST.json` にも `synthetic_demo: true` と書きます。
