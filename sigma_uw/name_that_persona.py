@@ -1,6 +1,6 @@
 """Name That Persona: a Kaggle-style benchmark harness (working title, DRAFT).
 
-Task: name the seat (S1..S18) that wrote an unlabelled passage. Metric: balanced accuracy
+Task: name the seat (S1..S10 herbs, N1..N8 flowers) that wrote an unlabelled passage. Metric: balanced accuracy
 (macro recall over seats). Chance level: 1/18. Split: fixed by a hash of the passage id.
 Release: SHA-256 per file and a Merkle root over the files.
 
@@ -23,7 +23,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-SEATS = [f"S{i}" for i in range(1, 19)]
+SEATS = [f"S{i}" for i in range(1, 11)] + [f"N{i}" for i in range(1, 9)]  # S1-S10 herbs, N1-N8 flowers (banquet/personas.json)
 CHANCE = 1 / len(SEATS)
 SPLIT_SALT = "name-that-persona/1"
 TEST_ONE_IN = 5  # about 20 % of passages go to the test set
@@ -213,6 +213,9 @@ def build_from_file(path: Path, out: Path, *, min_per_seat: int = 20) -> dict:
         raise ValueError("not released, %d problem(s):\n- " % len(errors) + "\n- ".join(errors[:30]))
     m = make_release([{"id": r["id"], "seat": r["seat"], "text": r["text"]} for r in rows], out, synthetic_demo=False)
     m["licences"] = dict(Counter(r["licence"] for r in rows))
+    if any("ai-drafted" in r["licence"].lower() or "ai-drafted" in r["source"].lower() for r in rows):
+        m["ai_drafted"] = True
+        m["note"] = "AI-drafted passages: a score here measures the style cards used to write them, not any real writer."
     (out / "MANIFEST.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return m
 

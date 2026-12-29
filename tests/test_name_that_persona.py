@@ -111,6 +111,16 @@ class IntakeTests(unittest.TestCase):
                 n.build_from_file(d / "p.csv", d / "out")
             self.assertFalse((d / "out").exists())
 
+    def test_ai_drafted_data_is_flagged_in_the_manifest(self):
+        import csv as _csv
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); rows = self._rows()
+            for r in rows: r["licence"] = "requester-owned, AI-drafted"
+            with (d / "p.csv").open("w", newline="", encoding="utf-8") as f:
+                w = _csv.DictWriter(f, fieldnames=list(n.REQUIRED_COLUMNS), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+            m = n.build_from_file(d / "p.csv", d / "o")
+            self.assertTrue(m["ai_drafted"]); self.assertIn("style cards", m["note"])
+
 
 if __name__ == "__main__":
     unittest.main()
