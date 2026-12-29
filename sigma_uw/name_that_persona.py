@@ -10,6 +10,7 @@ not a result about any model or person. It is separate from, and uses no data of
 competition.
 
 Run:  python -m sigma_uw.name_that_persona demo OUT_DIR
+      python -m sigma_uw.name_that_persona build PASSAGES.csv OUT_DIR   (real data; refuses on any problem)
 """
 from __future__ import annotations
 
@@ -164,11 +165,70 @@ def run_demo(out: Path) -> dict:
             "verified": verify_release(out), "meaning": "pipeline check on SYNTHETIC data; not a result"}
 
 
+# ---- real data intake: validate first, build only when everything passes ----
+REQUIRED_COLUMNS = ("id", "seat", "text", "source", "licence")
+
+
+def load_passages(path: Path) -> list[dict]:
+    """Read a .csv or .jsonl file with the columns id, seat, text, source, licence."""
+    path = Path(path)
+    if path.suffix == ".jsonl":
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    elif path.suffix == ".csv":
+        with path.open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+    else:
+        raise ValueError("use a .csv or .jsonl file")
+    return [{k: (str(r.get(k, "")) if r.get(k) is not None else "") for k in REQUIRED_COLUMNS} for r in rows]
+
+
+def validate_passages(rows: list[dict], *, min_per_seat: int = 20, min_chars: int = 30) -> list[str]:
+    """Return every problem found (an empty list means the data may be released)."""
+    errors = []
+    for i, r in enumerate(rows, 1):
+        tag = f"row {i} ({r.get('id') or 'no id'})"
+        for col in REQUIRED_COLUMNS:
+            if not r.get(col, "").strip():
+                errors.append(f"{tag}: {col} is empty (source and licence are required)")
+        if r.get("seat") and r["seat"] not in SEATS:
+            errors.append(f"{tag}: unknown seat {r['seat']!r}")
+        if r.get("text") and len(r["text"].strip()) < min_chars:
+            errors.append(f"{tag}: text is shorter than {min_chars} characters")
+    ids = Counter(r["id"] for r in rows if r.get("id"))
+    errors += [f"duplicate id {k!r}" for k, v in ids.items() if v > 1]
+    by_text = defaultdict(set)
+    for r in rows:
+        if r.get("text") and r.get("seat"):
+            by_text[r["text"].strip()].add(r["seat"])
+    errors += [f"the same text appears under {len(v)} seats: {r[:20]!r}" for r, v in by_text.items() if len(v) > 1]
+    per = Counter(r["seat"] for r in rows if r.get("seat") in SEATS)
+    errors += [f"seat {s} has {per.get(s, 0)} passages (need at least {min_per_seat})" for s in SEATS if per.get(s, 0) < min_per_seat]
+    return errors
+
+
+def build_from_file(path: Path, out: Path, *, min_per_seat: int = 20) -> dict:
+    rows = load_passages(path)
+    errors = validate_passages(rows, min_per_seat=min_per_seat)
+    if errors:
+        raise ValueError("not released, %d problem(s):\n- " % len(errors) + "\n- ".join(errors[:30]))
+    m = make_release([{"id": r["id"], "seat": r["seat"], "text": r["text"]} for r in rows], out, synthetic_demo=False)
+    m["licences"] = dict(Counter(r["licence"] for r in rows))
+    (out / "MANIFEST.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return m
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "demo":
         r = run_demo(Path(sys.argv[2]))
         print(json.dumps({k: v for k, v in r.items() if k != "manifest"}, indent=2))
         print("merkle_root:", r["manifest"]["merkle_root"])
+    elif len(sys.argv) == 4 and sys.argv[1] == "build":
+        try:
+            r = build_from_file(Path(sys.argv[2]), Path(sys.argv[3]))
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            raise SystemExit(1)
+        print("released:", r["rows"], "merkle_root:", r["merkle_root"])
     else:
         print(__doc__)
         raise SystemExit(2)

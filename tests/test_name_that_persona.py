@@ -62,5 +62,55 @@ class NameThatPersonaTests(unittest.TestCase):
             self.assertEqual(n.run_demo(Path(d1))["manifest"]["merkle_root"], n.run_demo(Path(d2))["manifest"]["merkle_root"])
 
 
+
+class IntakeTests(unittest.TestCase):
+    def _rows(self, per_seat=20):
+        return [{"id": f"{s}-{k}", "seat": s, "text": f"{s} writes passage number {k} with enough characters here", "source": "own", "licence": "own"}
+                for s in n.SEATS for k in range(per_seat)]
+
+    def test_good_data_passes(self):
+        self.assertEqual(n.validate_passages(self._rows()), [])
+
+    def test_missing_source_or_licence_is_refused(self):
+        rows = self._rows(); rows[0]["licence"] = " "; rows[1]["source"] = ""
+        errs = n.validate_passages(rows)
+        self.assertTrue(any("licence is empty" in e for e in errs) and any("source is empty" in e for e in errs))
+
+    def test_short_unknown_duplicate_and_leaky_rows_are_refused(self):
+        rows = self._rows()
+        rows[0]["text"] = "short"
+        rows[1]["seat"] = "S99"
+        rows[2]["id"] = rows[3]["id"]
+        rows[4]["text"] = rows[5]["text"]; rows[4]["seat"] = "S1"; rows[5]["seat"] = "S2"
+        text = "\n".join(n.validate_passages(rows))
+        for needle in ("shorter than", "unknown seat", "duplicate id", "appears under 2 seats"):
+            self.assertIn(needle, text)
+
+    def test_too_few_per_seat_is_refused(self):
+        errs = n.validate_passages(self._rows(per_seat=5))
+        self.assertEqual(sum("need at least" in e for e in errs), 18)
+
+    def test_build_from_file_csv_and_jsonl(self):
+        import csv as _csv, json as _json
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d); rows = self._rows()
+            with (d / "p.csv").open("w", newline="", encoding="utf-8") as f:
+                w = _csv.DictWriter(f, fieldnames=list(n.REQUIRED_COLUMNS), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+            (d / "p.jsonl").write_text("\n".join(_json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+            m1 = n.build_from_file(d / "p.csv", d / "o1"); m2 = n.build_from_file(d / "p.jsonl", d / "o2")
+            self.assertFalse(m1["synthetic_demo"]); self.assertEqual(m1["merkle_root"], m2["merkle_root"])
+            self.assertTrue(n.verify_release(d / "o1"))
+
+    def test_build_refuses_and_writes_nothing_when_invalid(self):
+        import csv as _csv
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            with (d / "p.csv").open("w", newline="", encoding="utf-8") as f:
+                w = _csv.DictWriter(f, fieldnames=list(n.REQUIRED_COLUMNS), lineterminator="\n"); w.writeheader(); w.writerows(self._rows(per_seat=2))
+            with self.assertRaises(ValueError):
+                n.build_from_file(d / "p.csv", d / "out")
+            self.assertFalse((d / "out").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
