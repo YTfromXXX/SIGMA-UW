@@ -1,0 +1,56 @@
+{
+  "format": "gif-backgrounds/1",
+  "isProvisional": true,
+  "note": "Original, code-drawn backgrounds (no photo or third-party art). 'API_Key' in the owner's notes is read as a name slot: no key is ever stored here.",
+  "api_key_label": null,
+  "items": [
+    {
+      "id": "gem_yellow_glow",
+      "file": "assets/backgrounds/gem_yellow_glow.png",
+      "who": "fairy",
+      "tags": [
+        "glow",
+        "calm"
+      ],
+      "size": 256,
+      "generator": "sigma_uw.backgrounds:gem_yellow_glow",
+      "sha256": "94dd3b5749d1186a90128b65a8da47a8d8822835c6279b2a7c88f1fd9e1c7b5f"
+    },
+    {
+      "id": "honeycomb",
+      "file": "assets/backgrounds/honeycomb.png",
+      "who": "fairy",
+      "tags": [
+        "honey",
+        "pattern"
+      ],
+      "size": 256,
+      "generator": "sigma_uw.backgrounds:honeycomb",
+      "sha256": "8d357f3acbec7571d4057d1d03f3692bc538583dc9c5fc80a3e599f11da57e28"
+    },
+    {
+      "id": "bunting",
+      "file": "assets/backgrounds/bunting.png",
+      "who": "fairy",
+      "tags": [
+        "festival",
+        "party"
+      ],
+      "size": 256,
+      "generator": "sigma_uw.backgrounds:bunting",
+      "sha256": "11b248313c20b489e482463cc6849660cdbb5616f092dc5b56aeb017ddc4482f"
+    },
+    {
+      "id": "candy_spiral",
+      "file": "assets/backgrounds/candy_spiral.png",
+      "who": "fairy",
+      "tags": [
+        "candy",
+        "spiral"
+      ],
+      "size": 256,
+      "generator": "sigma_uw.backgrounds:candy_spiral",
+      "sha256": "4b55bc424279eae08e295a892968eb36bd0dc373166ebc059da7df995ca1775f"
+    }
+  ]
+}

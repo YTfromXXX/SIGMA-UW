@@ -21,7 +21,9 @@ bash scripts/bootstrap.sh --communicate    # さらに COMMUNICATE を固定コ�
 | 3Dモデル(ルナ) | `COMMUNICATE: datasets/teaching_corpus/luna_rig_spec.json` | **仕様のみ**(19ボーン、3スキン)。モデル本体は無い |
 | ゲームキャラクター6人 | `data/roster.json` | **このリポジトリで作成**(仮。6人目は未定) |
 | カセット(FairyLifeGame / FairySpiral) | `data/catalog.json` | **このリポジトリで作成**(下書きのみ。販売はしない) |
-| アプリ UpDoll | — | **規則書待ち**(`docs/UPDOLL_RULES_INTAKE.md`)。`COMMUNICATE` は `UpDoll/README.md` を参照していますが、そのファイルはどこにもありません |
+| アプリ UpDoll | — | **クレジットの規則待ち**。受け取ったPDFに、規則は無し(`docs/UPDOLL_RULES_INTAKE.md` の第4章)。`COMMUNICATE` が参照する `UpDoll/README.md` も、どこにもありません |
+| ウィッグ・衣装・靴(フェアリー「ピッパ」) | `data/persona_fairy_gemyellow.json` | **このリポジトリで作成**(仮。`docs/PERSONA_FAIRY_GEMYELLOW.md`) |
+| GIF背景セット | `assets/backgrounds/`、`data/gif_backgrounds.json` | **このリポジトリで作成**(4種、独自の絵。コードで再生成できる) |
 | 5秒・20秒のGIF | `sigma_uw/gifgen.py` | **このリポジトリで作成**(テスト済み) |
 | 招待コード・同意・削除(cure-api) | 別にお渡ししたキット(ZIP) | このリポジトリには、**まだ統合していません** |
 | 映像編集のための人員配置 | — | **定義が無いため未着手**(`docs/SCOPE_AND_LIMITS.md` の質問) |

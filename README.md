@@ -45,6 +45,7 @@ python -m sigma_uw.gifgen --image subject.png --title "Luna-6 swim" --motion flo
 | [docs/CHOICE.md](docs/CHOICE.md) | Why COMMUNICATE (not Sig2) is the base |
 | [docs/SETUP.md](docs/SETUP.md) | Setup, where each requested piece lives, GIF tool |
 | [docs/SCOPE_AND_LIMITS.md](docs/SCOPE_AND_LIMITS.md) | What is deliberately not done yet, and open questions |
-| [docs/UPDOLL_RULES_INTAKE.md](docs/UPDOLL_RULES_INTAKE.md) | How the UpDoll rule book will be received and used |
+| [docs/UPDOLL_RULES_INTAKE.md](docs/UPDOLL_RULES_INTAKE.md) | How the UpDoll rule book will be received and used; what the received PDF did and did not contain |
+| [docs/PERSONA_FAIRY_GEMYELLOW.md](docs/PERSONA_FAIRY_GEMYELLOW.md) | Draft fairy persona: ponytail wig, costume, shoes, and the GIF background set |
 
 Everything here is a draft (仮): nothing is on sale, no real money is involved, and no key belongs in this repository.
