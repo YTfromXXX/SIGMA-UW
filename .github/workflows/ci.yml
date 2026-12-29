@@ -12,11 +12,20 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# This repository uses SHA-256 object ids (64 hex characters). actions/checkout always creates a SHA-1
+# repository first, so it cannot fetch any commit here ("couldn't find remote ref"). The two steps named
+# "Check out" do the same job by hand, with the repository created as SHA-256. The repository is public, so the
+# fetch needs no token; if it ever becomes private, add an Authorization header the way actions/checkout does.
 jobs:
   tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out (SHA-256 repository)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -27,10 +36,15 @@ jobs:
       - run: python -m pytest -q -p no:cacheprovider
 
   communicate-pinned:
-    # Fetches COMMUNICATE at the pinned commit and runs its own test list (see scripts/bootstrap.sh).
+    # Fetches COMMUNICATE (a SHA-1 repository) at the pinned commit and runs its own test list (scripts/bootstrap.sh).
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out (SHA-256 repository)
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          git fetch -q --depth=1 origin "${GITHUB_SHA}"
+          git checkout -q --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
