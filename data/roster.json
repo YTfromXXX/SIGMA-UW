@@ -1,0 +1,39 @@
+{
+  "format": "roster/1",
+  "isProvisional": true,
+  "note": "Proposal (仮) for the six characters of the shooting-game skeleton. Slot 6 is a placeholder until the owner decides. Names of AI products are used only as in-world character names: no affiliation, partnership or endorsement is claimed, and no logo is used.",
+  "no_affiliation_notice": "Characters named after AI products are fictional personifications and are not made, endorsed or sponsored by the companies behind those products.",
+  "events": ["tarot", "chess", "golf"],
+  "characters": [
+    {
+      "slot": 1, "id": "fairy", "name": "Fairy (Lenia Fairy)", "role": "main",
+      "source": "COMMUNICATE: datasets/teaching_corpus/banquet/personas.json (host seat quoAI; FIKU-B)",
+      "field": "to be set by the owner", "no_affiliation": true
+    },
+    {
+      "slot": 2, "id": "luna6", "name": "Luna-6", "role": "main",
+      "source": "COMMUNICATE: datasets/teaching_corpus/luna6_offline_engine.py (offline, deterministic, no key); luna_rig_spec.json (19 bones, 3 skins)",
+      "field": "mathematics and conceptual geometry (fundamental knowledge)", "no_affiliation": true
+    },
+    {
+      "slot": 3, "id": "sonnet", "name": "Sonnet", "role": "main",
+      "source": "COMMUNICATE: ppc_sdk/sonnetdrive.py, sonnetscore.py (Sonnet-Browser plan)",
+      "field": "music and art (card and board games in general)", "no_affiliation": true
+    },
+    {
+      "slot": 4, "id": "chappy", "name": "Chappy", "role": "main",
+      "source": "owner's nickname for a third assistant character",
+      "field": "to be set by the owner", "no_affiliation": true
+    },
+    {
+      "slot": 5, "id": "gemini_candy", "name": "Gemini-Candy", "role": "support",
+      "source": "COMMUNICATE: docs/plans/2026-12-26_gemini_candy_api_spec.md (a label only; luna-6 is the default, a provider key is optional)",
+      "field": "linguistics and physical education (grand entertainment knowledge of science)", "no_affiliation": true
+    },
+    {
+      "slot": 6, "id": "tbd", "name": "(undecided)", "role": "support",
+      "source": "candidate from earlier notes: Aerial (the analysis layer); the owner decides",
+      "field": "to be set by the owner", "no_affiliation": true
+    }
+  ]
+}

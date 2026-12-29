@@ -1,0 +1,3 @@
+# SIGMA-UW tools and tests. COMMUNICATE's own test dependencies are installed by scripts/bootstrap.sh --communicate.
+Pillow>=10.3
+pytest>=8.3,<9

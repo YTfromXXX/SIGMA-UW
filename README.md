@@ -26,3 +26,26 @@ SIGMA-UW itself contains only its initial commit and this README.
 
 Run `git log` in ChartUI for the complete list with diffs:
 <https://github.com/YTfromXXX/ChartUI/commits/main>
+
+---
+
+## Build & environment / 環境と構築
+
+SIGMA-UW is the entry point for building the stack: it pins [COMMUNICATE](https://github.com/SUPERGENESIS-xlv/communicate) at a fixed commit and holds the small tools and draft data around it.
+SIGMA-UW は、`COMMUNICATE` を固定したコミットで取り込み、周辺の小さな道具と下書きのデータを持つ、構築の入口です。
+
+```bash
+bash scripts/bootstrap.sh                  # own tools + tests
+bash scripts/bootstrap.sh --communicate    # also fetch COMMUNICATE (pinned) and run its tests
+python -m sigma_uw.gifgen --image subject.png --title "Luna-6 swim" --motion float --out out   # 5 s and 20 s looping GIFs, every version kept
+```
+
+| Doc | Contents |
+|---|---|
+| [docs/CHOICE.md](docs/CHOICE.md) | Why COMMUNICATE (not Sig2) is the base |
+| [docs/SETUP.md](docs/SETUP.md) | Setup, where each requested piece lives, GIF tool |
+| [docs/SCOPE_AND_LIMITS.md](docs/SCOPE_AND_LIMITS.md) | What is deliberately not done yet, and open questions |
+| [docs/UPDOLL_RULES_INTAKE.md](docs/UPDOLL_RULES_INTAKE.md) | How the UpDoll rule book will be received and used; what the received PDF did and did not contain |
+| [docs/PERSONA_FAIRY_GEMYELLOW.md](docs/PERSONA_FAIRY_GEMYELLOW.md) | Draft fairy persona: ponytail wig, costume, shoes, and the GIF background set |
+
+Everything here is a draft (仮): nothing is on sale, no real money is involved, and no key belongs in this repository.

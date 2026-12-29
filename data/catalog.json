@@ -1,0 +1,25 @@
+{
+  "format": "catalog/1",
+  "isProvisional": true,
+  "note": "Draft listing data (仮) for the game cassettes and the UpDoll application. Nothing here is on sale: every entry is a draft with real_money false. price_hint_usd is a planning figure only. Changing listing_status to anything but draft is blocked by sigma_uw/data_check.py on purpose: it needs payment, terms and legal decisions first (docs/SCOPE_AND_LIMITS.md).",
+  "items": [
+    {
+      "id": "fairylifegame", "kind": "cassette", "name": "FairyLifeGame",
+      "idea": "life-style travel guidance game",
+      "planned_partner": "TripAdvisor affiliate program", "partner_status": "not_applied",
+      "price_hint_usd": 0.03, "listing_status": "draft", "real_money": false, "simulation_only": true
+    },
+    {
+      "id": "fairyspiral", "kind": "cassette", "name": "FairySpiral",
+      "idea": "spiral progression game",
+      "planned_partner": "Trip.com affiliate program", "partner_status": "not_applied",
+      "price_hint_usd": 0.03, "listing_status": "draft", "real_money": false, "simulation_only": true
+    },
+    {
+      "id": "updoll", "kind": "application", "name": "UpDoll",
+      "idea": "credit calculator across games and drivers (no cash-out)",
+      "rules_status": "awaiting_owner_rulebook",
+      "price_hint_usd": 0.03, "listing_status": "draft", "real_money": false, "simulation_only": true
+    }
+  ]
+}

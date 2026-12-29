@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200" width="200" height="400" role="img" aria-label="pop skeleton model, teal"><g id="skel" stroke="#2A0B1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="50" cy="26" r="18" fill="#FFF4F0"/><rect x="38" y="38" width="24" height="9" rx="3" fill="#FFF4F0"/>
+<circle cx="43" cy="26" r="5" fill="#2A0B1F"/><circle cx="57" cy="26" r="5" fill="#2A0B1F"/><path d="M50 31 L47 36 H53 Z" fill="#2A0B1F"/>
+<path d="M50 48 V112" fill="none" stroke="#2EC4B6" stroke-width="5"/>
+<path d="M50 56 Q34 58 32 70 M50 56 Q66 58 68 70 M50 70 Q36 72 35 82 M50 70 Q64 72 65 82 M50 84 Q38 86 38 94 M50 84 Q62 86 62 94" fill="none"/>
+<path d="M50 112 Q34 112 32 124 Q42 130 50 124 Q58 130 68 124 Q66 112 50 112Z" fill="#2EC4B6"/>
+<path d="M32 58 L18 86 L24 112 M68 58 L82 86 L76 112" fill="none" stroke="#FFF4F0" stroke-width="6"/>
+<path d="M32 58 L18 86 L24 112 M68 58 L82 86 L76 112" fill="none" stroke="#2A0B1F" stroke-width="1.5"/>
+<path d="M42 124 L40 160 L42 192 M58 124 L60 160 L58 192" fill="none" stroke="#FFF4F0" stroke-width="7"/>
+<path d="M42 124 L40 160 L42 192 M58 124 L60 160 L58 192" fill="none" stroke="#2A0B1F" stroke-width="1.5"/>
+<circle cx="18" cy="86" r="4" fill="#2EC4B6"/><circle cx="82" cy="86" r="4" fill="#2EC4B6"/><circle cx="40" cy="160" r="4.5" fill="#2EC4B6"/><circle cx="60" cy="160" r="4.5" fill="#2EC4B6"/>
+<path d="M36 195 H48 M52 195 H64" stroke="#2EC4B6" stroke-width="6"/></g></svg>

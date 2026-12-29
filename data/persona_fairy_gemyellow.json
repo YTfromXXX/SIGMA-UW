@@ -1,0 +1,63 @@
+{
+  "format": "persona/1",
+  "isProvisional": true,
+  "note": "Draft (仮) built from the owner's notes: 'extend POP PASS to gemYellow; make a cheerful, playful fairy that captures the pasted ponytail-type AI wig'. Everything is original: no photo, logo, band name or other third-party mark is copied. 'gemYellow' is read as a colour name; the hex values are a provisional reading.",
+  "naming_rule": "Botanical_{seed}_{persona}_{race A-D}_{shoe kind}   (from the owner's pattern  ()__Botanical_(\"Seeds Name\")_{ペルソナ名}_race[+ABCD]_shoe[\"スニーカー\"(Type)] )",
+  "persona_key": "botanical_marigold_pippa_a_sneaker",
+  "character": "fairy",
+  "mood": ["cheerful", "playful"],
+  "tagline": "HOT な奴らと ICE な私達",
+  "botanical": { "seed_name": "marigold", "seed_name_ja": "マリーゴールド" },
+  "persona_name": "Pippa",
+  "persona_name_ja": "ピッパ",
+  "race": "A",
+  "palette": {
+    "gem_yellow": "#F7C948",
+    "honey": "#E8A317",
+    "cream": "#FFF4D6",
+    "leaf": "#6BAA4A",
+    "petal_pink": "#F08CAA",
+    "teal": "#46B4AA"
+  },
+  "wig": {
+    "type": "ponytail",
+    "idea_source": "the owner's pasted reference of a side braided ponytail with small white rosettes and a lace ruff; used as an idea only, nothing of the photo is copied",
+    "theme_bio": {
+      "motif": "marigold petals and bee wings",
+      "palette": ["gem_yellow", "honey", "cream"],
+      "texture": "soft layered petals with glossy honey highlights",
+      "flow": "an upward sweep at the crown that falls into a side tail"
+    },
+    "base_arc": {
+      "silhouette_360": "high side ponytail on the right; reads as a round petal shape from front, back and both sides",
+      "weight_map": { "back_right": 0.6, "crown": 0.25, "nape": 0.15 },
+      "layers": [
+        "crown lift (back-combed base)",
+        "two side braids joined into the tail",
+        "petal-layered tail ends"
+      ]
+    },
+    "fit_fas": {
+      "face_line": "soft wisps and baby hair at the temples so the wig never looks floating",
+      "neck_and_collar": "the tail clears the lace ruff with about a finger of space",
+      "costume_balance": "the tail volume offsets the wide petal skirt; the shoulder line stays visible"
+    }
+  },
+  "costume": {
+    "setting": "festival field (VIP front row), cheerful and playful",
+    "items": [
+      { "slot": "ruff", "name": "layered white lace ruff collar", "original": true },
+      { "slot": "vest", "name": "stud-embellished vest with original icon patches", "original": true,
+        "patches": ["bee", "candy", "spiral", "key"], "patch_text": false },
+      { "slot": "skirt", "name": "marigold petal tiers, yellow to amber gradient", "original": true },
+      { "slot": "accessory", "name": "small white organza rosettes on the tail", "original": true }
+    ],
+    "third_party_marks": false
+  },
+  "shoes": {
+    "default": { "kind": "sneaker", "type": "chunky platform", "laces": "gem_yellow", "original": true },
+    "stage": { "kind": "high_heel", "type": "stage heel", "original": true }
+  },
+  "ui": { "buttons": ["wardrobe", "heel_rack"], "labels_ja": { "wardrobe": "衣装棚", "heel_rack": "ハイヒールラック" } },
+  "gif_backgrounds": ["gem_yellow_glow", "honeycomb", "bunting", "candy_spiral"]
+}
