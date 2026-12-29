@@ -1,0 +1,152 @@
+{
+  "format": "persona/1",
+  "isProvisional": true,
+  "note": "Draft (仮) built from the owner's pasted references (a witch-type ruby fairy portrait, a red crystal-covered heel, a fairy door-hanger mock-up). Everything here is original: only colours and mood are read from the references; no image, face, tattoo design, logo or other third-party mark is copied. 'gemRed' is read as a colour name; hex values are a provisional reading. The costume is covered and non-revealing by design.",
+  "naming_rule": "Botanical_{seed}_{persona}_{race A-D}_{shoe kind}",
+  "persona_key": "botanical_poppy_rubi_b_high_heel",
+  "character": "fairy",
+  "variant": "witch",
+  "mood": [
+    "bold",
+    "playful"
+  ],
+  "tagline": "RED は 止まれじゃなくて 始めよう の色",
+  "botanical": {
+    "seed_name": "poppy",
+    "seed_name_ja": "ポピー"
+  },
+  "persona_name": "Rubi",
+  "persona_name_ja": "ルビ",
+  "race": "B",
+  "palette": {
+    "gem_red": "#E0113B",
+    "deep_red": "#B30C30",
+    "gold": "#F7C948",
+    "plum": "#2A0B1F",
+    "bubble_pink": "#FF7FB5",
+    "ink_black": "#1A1020"
+  },
+  "wig": {
+    "type": "split_bob",
+    "idea_source": "colour idea only from the owner's pasted portrait: one side black, one side pink with a red streak; nothing else copied",
+    "theme_bio": {
+      "motif": "poppy petals and ruby facets",
+      "palette": [
+        "gem_red",
+        "bubble_pink",
+        "ink_black"
+      ],
+      "texture": "glossy with a few gold flecks",
+      "flow": "a centre part, black wave on one side, straight pink on the other"
+    },
+    "base_arc": {
+      "silhouette_360": "short bob that reads as a clean bell shape from front, back and both sides, under a pointed witch hat",
+      "weight_map": {
+        "left": 0.4,
+        "right": 0.4,
+        "nape": 0.2
+      },
+      "layers": [
+        "bob base",
+        "red streak underlayer",
+        "gold fleck accents"
+      ]
+    },
+    "fit_fas": {
+      "face_line": "side-swept bangs leave both eyes visible",
+      "neck_and_collar": "a standing collar sits a finger below the hairline",
+      "costume_balance": "the hat brim balances the wing span; the shoulder line stays visible"
+    }
+  },
+  "costume": {
+    "setting": "night forest with glowing red crystals, bold and playful",
+    "items": [
+      {
+        "slot": "hat",
+        "name": "pointed witch hat with a ruby band",
+        "original": true
+      },
+      {
+        "slot": "collar",
+        "name": "embroidered standing collar in navy and gold",
+        "original": true
+      },
+      {
+        "slot": "dress",
+        "name": "ruby-faceted tunic dress, high neck, knee length",
+        "original": true
+      },
+      {
+        "slot": "wings",
+        "name": "faceted ruby wings with gold veins",
+        "original": true
+      },
+      {
+        "slot": "ink_pattern",
+        "name": "removable geometric line patterns (stickers), not copied from any artwork",
+        "original": true
+      }
+    ],
+    "third_party_marks": false
+  },
+  "shoes": {
+    "default": {
+      "kind": "high_heel",
+      "type": "crystal-faced stiletto, red",
+      "original": true
+    },
+    "stage": {
+      "kind": "sneaker",
+      "type": "red platform sneaker",
+      "original": true
+    }
+  },
+  "ui": {
+    "buttons": [
+      "wardrobe",
+      "heel_rack"
+    ],
+    "labels_ja": {
+      "wardrobe": "衣装棚",
+      "heel_rack": "ハイヒールラック"
+    }
+  },
+  "gif_backgrounds": [],
+  "companions": {
+    "hardcoded": true,
+    "note": "Three pop skeleton models stand to the right of gemRed. Positions are hard-coded on purpose (viewBox 600x400, same numbers as assets/gemred/gemred_with_skeletons.svg).",
+    "layout": {
+      "canvas": [
+        600,
+        400
+      ],
+      "anchor": "gemred_right"
+    },
+    "models": [
+      {
+        "id": "skeleton_pink",
+        "asset": "assets/gemred/skeleton_pink.svg",
+        "x": 330,
+        "y": 170,
+        "scale": 0.9
+      },
+      {
+        "id": "skeleton_yellow",
+        "asset": "assets/gemred/skeleton_yellow.svg",
+        "x": 420,
+        "y": 170,
+        "scale": 0.9
+      },
+      {
+        "id": "skeleton_teal",
+        "asset": "assets/gemred/skeleton_teal.svg",
+        "x": 510,
+        "y": 170,
+        "scale": 0.9
+      }
+    ],
+    "composition_asset": "assets/gemred/gemred_with_skeletons.svg",
+    "original": true,
+    "third_party_marks": false
+  }
+}

@@ -88,6 +88,31 @@ def check_backgrounds(d: dict, roster_ids=None, root: Path = ROOT) -> list[str]:
     return errors
 
 
+def check_companions(c: dict, root: Path = ROOT) -> list[str]:
+    """Hard-coded companion models: exactly three, fixed positions inside the canvas, original assets that exist."""
+    errors = []
+    if c.get("hardcoded") is not True:
+        errors.append("companions.hardcoded must be true (positions are fixed on purpose)")
+    if c.get("third_party_marks") is not False or c.get("original") is not True:
+        errors.append("companions must be original with third_party_marks false")
+    w, h = c.get("layout", {}).get("canvas", [0, 0])
+    models = c.get("models", [])
+    if len(models) != 3:
+        errors.append(f"companions.models must hold exactly 3 models (found {len(models)})")
+    if len({m.get("id") for m in models}) != len(models):
+        errors.append("companion model ids must be distinct")
+    if len({(m.get("x"), m.get("y")) for m in models}) != len(models):
+        errors.append("companion models must not share a position")
+    for m in models:
+        if not (isinstance(m.get("x"), int) and isinstance(m.get("y"), int) and 0 <= m["x"] <= w and 0 <= m["y"] <= h):
+            errors.append(f"companion {m.get('id')}: x and y must be integers inside the canvas")
+        if not (root / m.get("asset", "missing")).is_file():
+            errors.append(f"companion {m.get('id')}: asset file not found")
+    if not (root / c.get("composition_asset", "missing")).is_file():
+        errors.append("companions.composition_asset not found")
+    return errors
+
+
 def check_persona(d: dict, background_ids=None) -> list[str]:
     errors = []
     if d.get("isProvisional") is not True:
@@ -126,6 +151,9 @@ def check_persona(d: dict, background_ids=None) -> list[str]:
             errors.append("every shoe must be original")
     if sorted(d.get("ui", {}).get("buttons", [])) != ["heel_rack", "wardrobe"]:
         errors.append("ui.buttons must be wardrobe and heel_rack")
+    comp = d.get("companions")
+    if comp is not None:
+        errors += check_companions(comp)
     if background_ids is not None:
         for b in d.get("gif_backgrounds", []):
             if b not in background_ids:
@@ -136,7 +164,7 @@ def check_persona(d: dict, background_ids=None) -> list[str]:
 def main() -> int:
     problems = []
     loaded = {}
-    for fname in ("roster.json", "catalog.json", "persona_fairy_gemyellow.json", "gif_backgrounds.json"):
+    for fname in ("roster.json", "catalog.json", "persona_fairy_gemyellow.json", "persona_fairy_gemred.json", "gif_backgrounds.json"):
         try:
             loaded[fname] = json.loads((DATA / fname).read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
@@ -148,6 +176,7 @@ def main() -> int:
         ("catalog.json", lambda d: check_catalog(d)),
         ("gif_backgrounds.json", lambda d: check_backgrounds(d, roster_ids)),
         ("persona_fairy_gemyellow.json", lambda d: check_persona(d, bg_ids)),
+        ("persona_fairy_gemred.json", lambda d: check_persona(d, bg_ids)),
     )
     for fname, check in checks:
         if fname in loaded:
